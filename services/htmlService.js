@@ -124,7 +124,25 @@ function createAntRow(ant) {
   row.appendChild(modelSelect);
   row.appendChild(checkboxContainer);
   row.appendChild(temperatureContainer);
-  row.appendChild(topPContainer);
+
+  const topPDeleteWrapper = document.createElement('div');
+  topPDeleteWrapper.style.display = 'flex';
+  topPDeleteWrapper.style.alignItems = 'center';
+
+  topPDeleteWrapper.appendChild(topPContainer);
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'delete-ant-btn';
+  deleteBtn.title = 'Delete Ant';
+  deleteBtn.textContent = '🗑️';
+  deleteBtn.addEventListener('click', () => {
+    antService.deleteAnt(ant.id);
+    renderAntsList();
+  });
+  topPDeleteWrapper.appendChild(deleteBtn);
+
+  row.appendChild(topPDeleteWrapper);
+
   return row;
 }
 

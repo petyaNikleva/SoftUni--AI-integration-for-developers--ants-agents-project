@@ -1,3 +1,16 @@
+/* Delete Ant Button */
+.delete-ant-btn {
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 16px;
+}
+.delete-ant-btn:hover {
+  font-size: 18px;
+}
 /*
  * Meta: Global styles for the AI Ant Swarm application three-panel layout.
  * Provides layout, panel styling, and UI components used across the app.

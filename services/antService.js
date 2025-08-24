@@ -1,8 +1,8 @@
-import { createAnt as storeCreateAnt, getAnts, getAnt as storeGetAnt, setAnt as storeSetAnt } from '../stores/antsStore.js';
+import { createAnt as storeCreateAnt, getAnts, getAnt as storeGetAnt, setAnt as storeSetAnt, deleteAnt as storeDeleteAnt } from '../stores/antsStore.js';
 import { OPEN_AI_CONFIG } from '../config/config.js';
 import { getNextAntName, generateRandomTopP, generateRandmTemperature } from '../utils/antUtils.js';
 
-export function createAnt(config = {}) {
+function createAnt(config = {}) {
   const name = (config.name && String(config.name).trim()) || getNextAntName(getAnts().map(a => a.name));
   const randomTopP = generateRandomTopP();
   const randomTemperature = generateRandmTemperature();
@@ -16,7 +16,7 @@ export function createAnt(config = {}) {
   return storeCreateAnt(preparedConfig);
 }
 
-export function updateAnt(identifier, updates = {}) {
+function updateAnt(identifier, updates = {}) {
   const ant = storeGetAnt(identifier);
 
   if (!ant) return null;
@@ -41,10 +41,12 @@ export function updateAnt(identifier, updates = {}) {
   return storeSetAnt(ant);
 }
 
-export default {
-  createAnt,
-  updateAnt,
-  getAnts
-};
+function deleteAnt(identifier) {
+  return storeDeleteAnt(identifier);
+}
+
+export { createAnt, getAnts, updateAnt, deleteAnt };
+export default { createAnt, getAnts, updateAnt, deleteAnt };
+
 
 
